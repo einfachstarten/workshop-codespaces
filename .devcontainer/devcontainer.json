@@ -1,0 +1,44 @@
+{
+  "name": "AI Coding Workshop",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" },
+    "ghcr.io/devcontainers/features/python:1": { "version": "3.12" },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Preview",
+      "onAutoForward": "openBrowser"
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "editor.fontSize": 15,
+        "editor.minimap.enabled": false,
+        "workbench.startupEditor": "readme"
+      },
+      "extensions": [
+        "esbenp.prettier-vscode",
+        "ritwickdey.LiveServer"
+      ]
+    }
+  },
+
+  "secrets": {
+    "ANTHROPIC_API_KEY": {
+      "description": "Anthropic API Key für Claude Code (wird vom Workshop-Leiter bereitgestellt)"
+    },
+    "GEMINI_API_KEY": {
+      "description": "Google Gemini API Key (optional, kostenlos via aistudio.google.com)"
+    }
+  }
+}
